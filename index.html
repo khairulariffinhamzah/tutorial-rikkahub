@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b3df5">
+<title>RikkaHub Quest · Quickstart Interaktif</title>
+<meta name="description" content="Tutorial interaktif RikkaHub Quickstart 2026: dari install ke mesej AI pertama dalam 5 minit. Berasaskan docs.rikka-ai.com/quickstart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<style>
+:root{
+  --ink:#1b1938; --ink-2:#4c4872; --muted:#817da3;
+  --bg:#f7f5ff; --card:#ffffff; --line:#e8e3f5;
+  --violet:#5b3df5; --violet-2:#7c5cff; --violet-d:#3c22b8;
+  --gold:#ffbe2e; --gold-d:#c98b0b; --coral:#ff6b7a; --teal:#16b8a6; --sky:#3d8bfd; --pink:#ec4899;
+  --radius:18px; --shadow:0 2px 0 rgba(27,25,56,.06), 0 12px 32px -14px rgba(91,61,245,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+p,li,summary{text-wrap:pretty}
+code{overflow-wrap:anywhere}
+a{color:var(--violet)}
+code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:#f0ecff;border-radius:6px;padding:.1em .4em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:50;background:rgba(35,24,94,.96);backdrop-filter:blur(8px);color:#fff}
+.hud .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{font-family:"Baloo 2";font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:8px;white-space:nowrap;color:#fff;text-decoration:none}
+.lvl{background:var(--gold);color:#2b1a63;font-weight:800;font-size:.78rem;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.xpbar{flex:1;height:12px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;min-width:60px}
+.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffe08a);border-radius:99px;transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+.xptxt{font-weight:700;font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badges-mini{display:flex;gap:4px;font-size:1.1rem}
+.badges-mini span{filter:grayscale(1) opacity(.35);transition:.3s}
+.badges-mini span.on{filter:none;transform:scale(1.1)}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 520px at 82% -12%,#6d4ff0 0,transparent 60%),#23185e;color:#fff;padding:70px 0 96px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.1rem,8.6vw,4rem);font-weight:800;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:58ch;color:#ded9ff;font-size:1.08rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 1rem "Plus Jakarta Sans";padding:13px 22px;border-radius:14px;text-decoration:none;transition:transform .15s, box-shadow .15s;min-height:48px}
+.btn-gold{background:var(--gold);color:#2b1a63;box-shadow:0 5px 0 var(--gold-d)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--gold-d)}
+.btn-gold:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-d)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.flow{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:720px;position:relative}
+.flow::before{content:"";position:absolute;left:9%;right:9%;top:22px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);opacity:.6}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:.78rem;text-align:center;color:#ebe8ff}
+.flow i{font-style:normal;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#3a2a86;border:1px solid rgba(255,255,255,.18);font-size:1.15rem}
+.island{position:absolute;right:-30px;bottom:-34px;font-size:180px;opacity:.12;transform:rotate(-8deg);pointer-events:none}
+
+/* Map */
+.map{margin-top:-52px;position:relative;z-index:2}
+.map ol{list-style:none;margin:0;padding:18px;display:grid;grid-template-columns:repeat(8,1fr);gap:9px;background:var(--card);border-radius:22px;box-shadow:var(--shadow)}
+.map li a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink-2);font-weight:600;font-size:.76rem;text-align:center;padding:8px 3px;border-radius:12px}
+.map li a:hover{background:#f3efff}
+.node{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.1rem;background:#efeaff;color:var(--ink-2);transition:.3s}
+.map li.done .node{background:var(--teal);color:#fff}
+.map li.done .node::after{content:"✓"}
+.map li.done .node span{display:none}
+
+/* Sections */
+section.misi{padding:62px 0 8px}
+.misi-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.misi-num{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.5rem;color:#fff}
+.misi-head h2{font-size:clamp(1.55rem,3.6vw,2.15rem);margin:0}
+.misi-head .kicker{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.xp-tag{display:inline-block;margin-left:4px;letter-spacing:0;text-transform:none;background:#fff4d6;color:var(--gold-d);font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:99px;vertical-align:middle;font-family:"Plus Jakarta Sans"}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps ul{list-style:disc}
+.steps ul li{padding:0;counter-increment:none}
+.steps ul li::before,.steps ul li::after{content:none!important}
+.steps>li{counter-increment:s;position:relative;padding:0 0 18px 46px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:10px;background:var(--violet);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:2px;background:var(--line)}
+.steps strong{color:var(--ink)}
+.tip{border-left:4px solid var(--gold);background:#fff9e8;padding:14px 16px;border-radius:0 12px 12px 0;font-size:.94rem;margin-top:14px}
+.tip.warn{border-left-color:var(--coral);background:#fff1f3}
+.tip.info{border-left-color:var(--sky);background:#edf5ff}
+.done-btn{margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.claim{background:var(--teal);color:#fff;box-shadow:0 5px 0 #0f8578}
+.claim:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0f8578}
+.claim[disabled]{background:#d6efec;color:#0f8578;box-shadow:none;cursor:default;transform:none}
+.small{font-size:.86rem;color:var(--muted)}
+
+/* Screenshot slots */
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.slot{border:2px dashed #cfc4f5;background:#faf8ff;border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:.83rem;min-height:118px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.slot b{color:var(--ink-2);font-size:.95rem}
+.slot .ic{font-size:1.8rem}
+.slot img{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:8px;border:1px solid var(--line)}
+.note-slot{font-size:.82rem;color:var(--muted);margin-top:12px}
+code.filename{background:#f0ecff;color:var(--violet-d)}
+
+/* Tabs simulator */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{font:inherit;font-weight:700;font-size:.84rem;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#faf8ff;color:var(--ink-2);cursor:pointer}
+.tabs button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.tabpanel{display:none;background:#faf8ff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.92rem}
+.tabpanel.on{display:block}
+.toggle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:.9rem;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.toggle input{width:18px;height:18px;accent-color:var(--violet)}
+
+/* Mock screens */
+.mock{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:.82rem;box-shadow:0 8px 22px -16px rgba(35,24,94,.5)}
+.mock .bar{background:#f1eefb;padding:8px 12px;display:flex;gap:6px;align-items:center;color:#6a6490}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#d5cef0;display:inline-block}
+.mock .bar span{margin-left:8px;background:#fff;border-radius:99px;padding:2px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .body{padding:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #d8d2ee;border-radius:99px;padding:4px 10px;margin:3px;font-weight:600;color:#514b78;background:#fff}
+.pill.hl{border-color:var(--violet);background:#efeaff;color:var(--violet-d)}
+.modelrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;background:#fff}
+.modelrow.fresh{background:#eefaf7;border-color:#bfe9df}
+.chatbox{background:#f7f5ff;border-radius:12px;padding:14px;min-height:150px}
+.bubble{max-width:85%;padding:9px 12px;border-radius:14px;margin-bottom:9px;font-size:.86rem}
+.bubble.me{background:var(--violet);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.bubble.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bubble.ai.blink::after{content:"▌";animation:blink .8s steps(2) infinite;color:var(--violet)}
+@keyframes blink{50%{opacity:0}}
+.field{display:flex;gap:8px;margin-top:10px}
+.field span{flex:1;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#9a95b8}
+.field b{background:var(--violet);color:#fff;border-radius:99px;padding:8px 14px;font-size:.78rem}
+.swipe{font-size:.78rem;color:var(--muted);margin-top:8px}
+
+/* Quiz */
+.quiz .q{margin-bottom:22px}
+.quiz .q p{font-weight:700;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;font-weight:600;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:#fffdfb;cursor:pointer;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--violet)}
+.opt.ok{border-color:var(--teal);background:#e3f7f4}
+.opt.no{border-color:var(--coral);background:#ffeeef}
+.opt[disabled]{cursor:default}
+.hearts{font-size:1.4rem;letter-spacing:4px}
+
+/* Badges */
+.badge-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.badge{background:var(--card);border-radius:16px;padding:18px;text-align:center;box-shadow:var(--shadow);opacity:.45;filter:grayscale(1);transition:.4s}
+.badge.on{opacity:1;filter:none}
+.badge .ic{font-size:2.4rem}
+.badge h3{font-size:1.05rem;margin:.2em 0 0}
+.badge p{margin:0;font-size:.82rem;color:var(--muted)}
+
+/* FAQ */
+details{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;padding:14px 20px;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--gold-d);transition:transform .2s;flex:none}
+details[open] summary::before{transform:rotate(90deg)}
+details p{margin:0;padding:0 20px 16px 40px;color:var(--ink-2)}
+details ul{margin:0 0 16px 56px;color:var(--ink-2)}
+
+footer{margin-top:72px;background:#23185e;color:#cfc9f0;padding:36px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer button{min-height:44px;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font:inherit}
+footer a{color:var(--gold)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;background:#23185e;color:#fff;padding:14px 20px;border-radius:16px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:99;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),opacity .3s,visibility .45s;display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast b{color:var(--gold)}
+
+@media (max-width:860px){
+  .grid2{grid-template-columns:1fr}
+  .map ol{grid-template-columns:repeat(4,1fr);gap:8px}
+  .badges-mini{display:none}
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:14px}
+  .flow::before{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hud .wrap{gap:10px;height:56px}
+  html{scroll-padding-top:72px}
+  .brand .t{display:none}
+  .hero{padding:44px 0 84px}
+  .hero p{font-size:1.02rem}
+  .hero .cta{flex-direction:column}
+  .hero .cta .btn{justify-content:center;min-height:52px}
+  .island{display:none}
+  .map ol{grid-template-columns:repeat(4,1fr);padding:12px 8px;gap:4px;border-radius:18px}
+  .map li a{font-size:.66rem;padding:6px 0;gap:5px}
+  .node{width:36px;height:36px;font-size:.95rem}
+  section.misi{padding:48px 0 4px}
+  .misi-head{gap:12px;align-items:center}
+  .misi-num{width:44px;height:44px;font-size:1.2rem;border-radius:14px}
+  .misi-head h2{font-size:clamp(1.4rem,6.2vw,1.8rem)}
+  .card{padding:20px 18px}
+  .steps>li{padding-left:42px}
+  .done-btn .btn{width:100%;justify-content:center;min-height:52px}
+  .badge-row{grid-template-columns:repeat(2,1fr);gap:10px}
+  .badge{padding:14px 10px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="wrap">
+    <a class="brand" href="#top">🌸 <span class="t">RikkaHub Quest</span></a>
+    <span class="lvl" id="lvl">Tahap 1</span>
+    <div class="xpbar" aria-hidden="true"><i id="xpfill"></i></div>
+    <span class="xptxt"><span id="xp">0</span> XP</span>
+    <div class="badges-mini" id="badgesMini" aria-label="Lencana"></div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Mesej AI pertama dalam <em>5 minit</em></h1>
+    <p>Ikut quickstart rasmi RikkaHub 2026. Pasang, sambung provider, pilih model, then chat. Setiap misi bagi XP — kumpul lencana sampai jadi "Legenda Rikka".</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#misi-0">▶ Mula Quest</a>
+      <a class="btn btn-ghost" href="#misi-6">Terus ke Chat</a>
+    </div>
+    <ol class="flow" aria-label="Aliran kerja">
+      <li><i>📲</i>Pasang</li><li><i>🔌</i>Provider</li><li><i>🔑</i>API Key</li><li><i>📦</i>Model</li><li><i>⚙️</i>Default</li><li><i>💬</i>Chat</li>
+    </ol>
+  </div>
+  <div class="island" aria-hidden="true">🌸</div>
+</div>
+
+<nav class="wrap map" aria-label="Peta misi">
+  <ol id="map"></ol>
+</nav>
+
+<main class="wrap">
+
+<!-- MISI 0 -->
+<section class="misi" id="misi-0" data-xp="50">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--pink)">0</div>
+    <div><div class="kicker">Persediaan · 1 minit <span class="xp-tag">+50 XP</span></div><h2>Apa itu RikkaHub?</h2></div>
+  </div>
+  <div class="card">
+    <p><strong>RikkaHub</strong> (docs panggil "Rikka") ialah klien chat AI <strong>native Android</strong> yang boleh tukar-tukar provider — OpenAI, Google Gemini, Anthropic Claude dan relay lain. Percuma, sumber terbuka, dan <strong>tiada versi iOS</strong>.</p>
+    <div class="slots">
+      <div class="slot"><span class="ic">📸</span><b>Slot gambar 0a</b><span>Logo / poster app</span></div>
+      <div class="slot"><span class="ic">📸</span><b>Slot gambar 0b</b><span>Skrin home app</span></div>
+    </div>
+    <div class="tip info">💡 <strong>Syarat minimum:</strong> peranti Android + Rikka dipasang + API key dari sekurang-kurangnya satu provider. Tak ada key lagi? Daftar dengan provider pilihan dulu — link ada di misi seterusnya.</div>
+  </div>
+  <div class="done-btn"><button class="btn claim" data-claim="misi-0">✓ Saya faham, tuntut XP</button></div>
+</section>
+
+<!-- MISI 1 -->
+<section class="misi" id="misi-1" data-xp="100">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--sky)">1</div>
+    <div><div class="kicker">Install · 1 minit <span class="xp-tag">+100 XP</span></div><h2>Pasang Rikka</h2></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <ol class="steps">
+        <li>Pilih satu sumber: <strong>laman rasmi</strong> (APK selalu up to date) atau <strong>Google Play</strong> (auto update).</li>
+        <li>Pasang, kemudian buka Rikka dari home screen / app drawer.</li>
+      </ol>
+      <div class="tabs" role="tablist">
+        <button class="on" data-tab="tab-web" type="button">🌐 Laman rasmi ✅</button>
+        <button data-tab="tab-play" type="button">▶️ Google Play</button>
+      </div>
+      <div class="tabpanel on" id="tab-web"><a href="https://rikka-ai.com/download" target="_blank" rel="noopener">rikka-ai.com/download</a> — disyorkan dokumentasi. <strong>Jangan beli RikkaHub</strong>; app ini percuma.</div>
+      <div class="tabpanel" id="tab-play"><a href="https://play.google.com/store/apps/details?id=me.rerere.rikkahub" target="_blank" rel="noopener">Google Play · me.rerere.rikkahub</a> — sesuai kalau anda mahu kemas kini automatik.</div>
+      <div class="slots">
+        <div class="slot"><span class="ic">📸</span><b>Slot gambar 1a</b><span>Halaman download</span></div>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>rikka-ai.com/download</span></div>
+      <div class="body" style="text-align:center;padding:26px 16px">
+        <div style="font-family:'Baloo 2';font-size:1.5rem;color:#3b2f7a">🌸 RikkaHub</div>
+        <p class="small" style="margin:6px 0 18px">All-in-one Android AI Assistant</p>
+        <span class="pill hl">⬇ Download APK</span><span class="pill">▶ Google Play</span>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn claim" data-claim="misi-1">✓ Rikka dah terpasang</button></div>
+</section>
+
+<!-- MISI 2 -->
+<section class="misi" id="misi-2" data-xp="150">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--violet)">2</div>
+    <div><div class="kicker">Teras · 2 minit <span class="xp-tag">+150 XP</span></div><h2>Gear → Provider Settings</h2></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <ol class="steps">
+        <li>Tekan <strong>ikon gear</strong> di <strong>bawah sidebar</strong>.</li>
+        <li>Pilih <strong>Provider Settings</strong>.</li>
+        <li>Provider tersedia → tekan & isi API key. Tak ada? Tekan butang <strong>+ di kanan atas</strong>.</li>
+      </ol>
+      <p class="small"><strong>Cabang format API</strong> — pilih ikut provider anda:</p>
+      <div class="tabs" role="tablist">
+        <button class="on" data-tab="tab-oai" type="button">OpenAI</button>
+        <button data-tab="tab-gem" type="button">Google Gemini</button>
+        <button data-tab="tab-ant" type="button">Anthropic Claude</button>
+      </div>
+      <div class="tabpanel on" id="tab-oai">
+        Format paling widely used. Lalai = <strong>Chat Completions</strong>. Kalau guna OpenAI rasmi / relay yang mirror GPT, docs cadangkan tekan <strong>Use Responses API</strong>.
+        <label class="toggle"><input type="checkbox" id="respToggle"> Use Responses API</label>
+        <div id="respHint" class="small" style="margin-top:8px">Mod semasa: <strong>Chat Completions</strong> (thumbnail lalai).</div>
+      </div>
+      <div class="tabpanel" id="tab-gem">Format API milik Google — khusus untuk model Gemini.</div>
+      <div class="tabpanel" id="tab-ant">Format kedua paling popular selepas OpenAI — Claude dan beberapa model lain.</div>
+      <div class="slots">
+        <div class="slot"><span class="ic">📸</span><b>Slot gambar 2a</b><span>Sidebar + gear</span></div>
+        <div class="slot"><span class="ic">📸</span><b>Slot gambar 2b</b><span>Skrin Provider Settings</span></div>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>Settings › Provider Settings</span></div>
+      <div class="body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>Providers</b><span class="pill hl">＋ Add</span></div>
+        <div class="modelrow"><span>🔵 OpenAI</span><span class="pill">✓ configured</span></div>
+        <div class="modelrow"><span>🟢 Google Gemini</span><span class="pill">＋ key</span></div>
+        <div class="modelrow"><span>🟠 Anthropic</span><span class="pill">＋ key</span></div>
+        <div class="modelrow"><span>🟣 Custom relay</span><span class="pill hl">＋ new</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn claim" data-claim="misi-2">✓ Provider dah dibuka</button></div>
+</section>
+
+<!-- MISI 3 -->
+<section class="misi" id="misi-3" data-xp="100">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--coral)">3</div>
+    <div><div class="kicker">Keselamatan · 1 minit <span class="xp-tag">+100 XP</span></div><h2>Masukkan API Key</h2></div>
+  </div>
+  <div class="card">
+    <ol class="steps">
+      <li>Tampal key ke medan <strong>API Key</strong> provider yang dipilih.</li>
+      <li>Kalau guna <strong>relay tak built-in</strong>, set juga <strong>Base URL</strong> masa create provider.</li>
+      <li>Tekan <strong>Save / Confirm</strong>.</li>
+    </ol>
+    <div class="tip warn">🔐 <strong>Key = password.</strong> Jangan kongsi, jangan tampal ke app tak dipercayai. Rikka simpan key <strong>secara lokal</strong> di device — tak hantar ke server Rikka, terus ke provider anda.</div>
+    <p class="small" style="margin-top:14px"><strong>Mini-quiz:</strong> relay GPT + OpenAI rasmi — apa cadangan docs?</p>
+    <div class="opts" id="q-key">
+      <button class="opt" data-i="0" type="button">Kekal Chat Completions, tak perlu apa-apa</button>
+      <button class="opt" data-i="1" type="button">Tukar ke Responses API</button>
+      <button class="opt" data-i="2" type="button">Buang API key</button>
+    </div>
+    <div id="q-key-fb" class="small" style="margin-top:10px"></div>
+    <div class="slots">
+      <div class="slot"><span class="ic">📸</span><b>Slot gambar 3a</b><span>Medan API Key + Save</span></div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn claim" data-claim="misi-3">✓ Key disimpan</button></div>
+</section>
+
+<!-- MISI 4 -->
+<section class="misi" id="misi-4" data-xp="100">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--teal)">4</div>
+    <div><div class="kicker">Model · 1 minit <span class="xp-tag">+100 XP</span></div><h2>Tambah Model</h2></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <ol class="steps">
+        <li>Scroll ke bawah skrin provider → <strong>Models</strong> → tekan butang <strong>expand</strong>.</li>
+        <li>Kebanyakan provider <strong>auto-fetch</strong> senarai model — pilih yang nak guna.</li>
+        <li>Nak buang? <strong>Swipe</strong> model itu untuk delete.</li>
+      </ol>
+      <div class="tip info">💡 Model boleh ditukar bila-bila masa dari <strong>toolbar chat</strong> — jadi tak perlu risau salah pilih.</div>
+      <div class="slots">
+        <div class="slot"><span class="ic">📸</span><b>Slot gambar 4a</b><span>Senarai model auto-fetch</span></div>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>OpenAI › Models</span></div>
+      <div class="body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>Models</b><span class="pill hl">⌄ Fetch list</span></div>
+        <div class="modelrow fresh"><span>gpt-4o-mini</span><span class="pill hl">✓ selected</span></div>
+        <div class="modelrow fresh"><span>gpt-4o</span><span class="pill hl">✓ selected</span></div>
+        <div class="modelrow"><span>o3-mini</span><span class="pill">+ add</span></div>
+        <div class="swipe">← swipe row untuk delete →</div>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn claim" data-claim="misi-4">✓ Model dah dipilih</button></div>
+</section>
+
+<!-- MISI 5 -->
+<section class="misi" id="misi-5" data-xp="100">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--gold);color:#2b1a63">5</div>
+    <div><div class="kicker">Optimum · 1 minit <span class="xp-tag">+100 XP</span></div><h2>Default Models &amp; Prompts</h2></div>
+  </div>
+  <div class="card">
+    <p>Balik ke Settings → <strong>Default Models &amp; Prompts</strong>. Tetapkan model untuk setiap modul:</p>
+    <div class="slots">
+      <div class="slot"><span class="ic">📸</span><b>Slot gambar 5a</b><span>Default Models &amp; Prompts</span></div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:.9rem">
+      <thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--line)">Modul</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--line)">Cadangan docs</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line)">💬 Chat</td><td style="padding:8px;border-bottom:1px solid var(--line)">Model utama / paling berkuasa</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line)">🏷️ Title generation</td><td style="padding:8px;border-bottom:1px solid var(--line)">Model <strong>cepat + murah</strong></td></tr>
+        <tr><td style="padding:8px">📝 Summarization</td><td style="padding:8px">Model <strong>cepat + murah</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="tip">💡 Pisahkan model: chat perlukan otak besar, tapi tajuk sembang & ringkasan cukup guna model kecil — jimat token.</div>
+  </div>
+  <div class="done-btn"><button class="btn claim" data-claim="misi-5">✓ Default ditetapkan</button></div>
+</section>
+
+<!-- MISI 6 -->
+<section class="misi" id="misi-6" data-xp="150">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--violet-2)">6</div>
+    <div><div class="kicker">Matlamat · 2 minit <span class="xp-tag">+150 XP</span></div><h2>Sembang pertama! 💬</h2></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <ol class="steps">
+        <li>Balik ke skrin utama → tekan <strong>model selector</strong> di <strong>bawah kiri</strong>.</li>
+        <li>Taip mesej pertama → <strong>Send</strong>.</li>
+        <li>Balasan keluar satu-satu secara <strong>real-time (streaming)</strong>. Siap!</li>
+      </ol>
+      <div class="tip info">🧪 Ayat pembuka cadangan docs: <em>"Explain what you can help me with"</em></div>
+      <div class="tip warn">⚠️ <strong>Jangan tanya "Awak model apa?"</strong> LLM tiada self-awareness tepat. App rasmi jawab betul sebab inject system prompt identiti — RikkaHub tak buat secara lalai. Anda boleh tambah sendiri melalui system prompt settings.</div>
+      <div class="slots">
+        <div class="slot"><span class="ic">📸</span><b>Slot gambar 6a</b><span>Skrin chat + streaming</span></div>
+        <div class="slot"><span class="ic">📸</span><b>Slot gambar 6b</b><span>Model selector bawah kiri</span></div>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>Chat · gpt-4o-mini ⌄</span></div>
+      <div class="body">
+        <div class="chatbox">
+          <div class="bubble me">Explain what you can help me with</div>
+          <div class="bubble ai blink" id="stream">Saya boleh bantu dengan...</div>
+        </div>
+        <div class="field"><span>Taip mesej...</span><b>Send ↑</b></div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px"><span class="pill hl">⌄ model</span><span class="pill">🎤 voice</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="done-btn"><button class="btn claim" data-claim="misi-6">✓ Mesej pertama dah dihantar</button></div>
+</section>
+
+<!-- EXPLORE -->
+<section class="misi" id="explore">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--sky)">🎁</div>
+    <div><div class="kicker">Bonus · apa next?</div><h2>Terok lebih jauh</h2></div>
+  </div>
+  <div class="badge-row">
+    <div class="badge on"><div class="ic">🔌</div><h3>Providers</h3><p>Tambah provider + custom URL &amp; header</p></div>
+    <div class="badge on"><div class="ic">🤖</div><h3>Assistants</h3><p>System prompt, personaliti, model tetap</p></div>
+    <div class="badge on"><div class="ic">🧩</div><h3>MCP</h3><p>Alat &amp; data luar untuk AI</p></div>
+    <div class="badge on"><div class="ic">🌐</div><h3>Web Access</h3><p>Carian web masa nyata</p></div>
+  </div>
+  <p class="small" style="margin-top:14px">Rujukan: <a href="https://docs.rikka-ai.com/quickstart" target="_blank" rel="noopener">docs.rikka-ai.com/quickstart</a> · repositori <a href="https://github.com/rikkahub/docs" target="_blank" rel="noopener">rikkahub/docs</a>.</p>
+</section>
+
+<!-- QUIZ -->
+<section class="misi" id="kuiz">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--coral)">🎯</div>
+    <div><div class="kicker">Cabaran akhir <span class="xp-tag">+200 XP</span></div><h2>Kuiz Akhir</h2></div>
+  </div>
+  <div class="card quiz">
+    <p>Nyawa: <span class="hearts" id="hearts">💎💎💎</span></p>
+    <div id="quiz"></div>
+    <div id="quizEnd" class="small"></div>
+  </div>
+</section>
+
+<!-- BADGES -->
+<section class="misi" id="lencana">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--gold);color:#2b1a63">🏅</div>
+    <div><div class="kicker">Koleksi anda</div><h2>Lencana</h2></div>
+  </div>
+  <div class="badge-row" id="badgeRow"></div>
+</section>
+
+<!-- FAQ -->
+<section class="misi" id="faq">
+  <div class="misi-head">
+    <div class="misi-num" style="background:var(--violet)">?</div>
+    <div><div class="kicker">Bantuan</div><h2>Masalah biasa</h2></div>
+  </div>
+  <details><summary>Tak nampak model dalam senarai auto-fetch</summary><p>Tekan butang expand/refresh pada bahagian Models. Kalau provider itu tak sokong fetch, taip nama model manually ikut dokumentasi provider (contoh <code>gpt-4o-mini</code>, <code>gemini-2.0-flash</code>, <code>deepseek-chat</code>).</p></details>
+  <details><summary>API key saya selamat ke?</summary><p>Docs kata key disimpan lokal di peranti dan tak dihantar ke server Rikka — terus ke provider pilihan anda. Tetapi tetap langkah seperti password: jangan kongsi atau tampal ke app tak dikenali.</p></details>
+  <details><summary>Balasan lambat / terputus</summary><p>Semak rate limit provider dan baki kredit. Streaming yang lambat selalunya bukan bug Rikka, tapi isu gateway/model. Anda juga boleh tukar model dari toolbar chat.</p></details>
+  <details><summary>Model jawab "saya ialah GCC-4.0 / tidak tahu"</summary><p>Itu bukan bug. LLM tak ada self-awareness tepat. RikkaHub tak inject system prompt identiti secara lalai — tambah sendiri di system prompt settings jika mahu.</p></details>
+  <details><summary>OpenAI rasmi — guna Chat Completions atau Responses API?</summary><p>Dua-duanya berfungsi, tapi docs mengesyorkan <strong>Responses API</strong> untuk OpenAI rasmi / relay yang mirror GPT. Cari toggle <strong>Use Responses API</strong> dalam provider OpenAI.</p></details>
+  <details><summary>Boleh guna iPhone?</summary><p>Tidak. RikkaHub ialah app Android sahaja menurut FAQ rasmi.</p></details>
+  <details><summary>Nak letak screenshot sendiri di mana?</summary><p>Setiap <b>Slot gambar</b> dalam tutorial ini ada <code>&lt;div class="slot"&gt;</code>. Gantikan dengan <code>&lt;img src="img/nama.png" alt="..."&gt;</code> — aku dah sediakan folder <code>img/</code> dalam repo ini. Contoh ada dalam <code>README.md</code>.</p></details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>🌸 RikkaHub Quest · berasaskan quickstart rasmi 2026 · kemajuan disimpan dalam pelayar anda sahaja.</span>
+    <button id="reset" type="button">Set semula kemajuan</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const KEY='rikkahub-quest-v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  let st=Object.assign({claimed:[],badges:[],quiz:null},load());
+
+  const MISSIONS=[
+    ['misi-0','Asas'],['misi-1','Pasang'],['misi-2','Provider'],['misi-3','API Key'],
+    ['misi-4','Model'],['misi-5','Default'],['misi-6','Chat']
+  ];
+  const BADGES=[
+    {id:'mula',ic:'🚀',name:'Pelancar',desc:'Tuntut misi pertama'},
+    {id:'pemasang',ic:'📲',name:'Pemasang',desc:'Selesai Misi 1'},
+    {id:'connector',ic:'🔌',name:'Sambung Provider',desc:'Selesai Misi 2'},
+    {id:'penjaga',ic:'🔐',name:'Penjaga Key',desc:'Selesai Misi 3'},
+    {id:'pilihmodel',ic:'📦',name:'Pemburu Model',desc:'Selesai Misi 4'},
+    {id:'chat',ic:'💬',name:'Mesej Pertama',desc:'Selesai Misi 6'},
+    {id:'bos',ic:'🎯',name:'Juara Kuiz',desc:'Lulus Kuiz Akhir'},
+    {id:'legenda',ic:'👑',name:'Legenda Rikka',desc:'Semua misi + kuiz'}
+  ];
+  const xpOf=id=>{const el=document.getElementById(id);return el?+el.dataset.xp||0:0};
+  const TOTAL=MISSIONS.reduce((a,[id])=>a+xpOf(id),0)+200;
+
+  const map=document.getElementById('map');
+  map.innerHTML=MISSIONS.map(([id,l],i)=>'<li data-id="'+id+'"><a href="#'+id+'"><span class="node"><span>'+i+'</span></span>'+l+'</a></li>').join('');
+
+  const row=document.getElementById('badgeRow'), mini=document.getElementById('badgesMini');
+  row.innerHTML=BADGES.map(b=>'<div class="badge" data-b="'+b.id+'"><div class="ic">'+b.ic+'</div><h3>'+b.name+'</h3><p>'+b.desc+'</p></div>').join('');
+  mini.innerHTML=BADGES.map(b=>'<span data-b="'+b.id+'" title="'+b.name+'">'+b.ic+'</span>').join('');
+
+  const toastEl=document.getElementById('toast'); let tt;
+  function toast(html){toastEl.innerHTML=html;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+
+  function xp(){return st.claimed.reduce((a,id)=>a+xpOf(id),0)+(st.quiz&&st.quiz.pass?200:0)}
+  function award(id){
+    if(st.badges.includes(id))return;
+    st.badges.push(id);save();
+    const b=BADGES.find(x=>x.id===id);
+    setTimeout(()=>toast(b.ic+' Lencana baharu: <b>'+b.name+'</b>'),700);
+    render();
+  }
+  function checkBadges(){
+    if(st.claimed.length) award('mula');
+    if(st.claimed.includes('misi-1')) award('pemasang');
+    if(st.claimed.includes('misi-2')) award('connector');
+    if(st.claimed.includes('misi-3')) award('penjaga');
+    if(st.claimed.includes('misi-4')) award('pilihmodel');
+    if(st.claimed.includes('misi-6')) award('chat');
+    if(st.quiz&&st.quiz.pass) award('bos');
+    if(st.claimed.length===MISSIONS.length&&st.quiz&&st.quiz.pass) award('legenda');
+  }
+  function render(){
+    const x=xp();
+    document.getElementById('xp').textContent=x;
+    document.getElementById('xpfill').style.width=Math.min(100,x/TOTAL*100)+'%';
+    const lv=x>=TOTAL?'Legenda':x>=600?'Tahap 4':x>=350?'Tahap 3':x>=150?'Tahap 2':'Tahap 1';
+    document.getElementById('lvl').textContent=lv;
+    map.querySelectorAll('li').forEach(li=>li.classList.toggle('done',st.claimed.includes(li.dataset.id)));
+    document.querySelectorAll('[data-claim]').forEach(b=>{
+      if(!b.dataset.label) b.dataset.label=b.textContent;
+      const done=st.claimed.includes(b.dataset.claim);
+      b.disabled=done; b.textContent=done?'✓ Selesai · XP dituntut':b.dataset.label;
+    });
+    document.querySelectorAll('[data-b]').forEach(el=>el.classList.toggle('on',st.badges.includes(el.dataset.b)));
+  }
+  document.querySelectorAll('[data-claim]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.claim; if(st.claimed.includes(id))return;
+    st.claimed.push(id);save();render();
+    toast('⭐ <b>+'+xpOf(id)+' XP</b> Misi selesai!');
+    checkBadges();
+    const i=MISSIONS.findIndex(m=>m[0]===id), next=MISSIONS[i+1]?MISSIONS[i+1][0]:'explore';
+    setTimeout(()=>document.getElementById(next).scrollIntoView({behavior:'smooth'}),900);
+  }));
+
+  // tab simulator
+  document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+    const group=btn.parentElement;
+    group.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    group.querySelectorAll('+ .tabpanel').forEach(p=>p.classList.remove('on'));
+    btn.parentElement.querySelectorAll('~ .tabpanel').forEach(p=>p.classList.remove('on'));
+    const panel=document.getElementById(btn.dataset.tab);
+    if(panel) panel.classList.add('on');
+    // panel selepas group
+    let sib=group.nextElementSibling;
+    while(sib&&sib.classList.contains('tabpanel')){
+      sib.classList.toggle('on',sib.id===btn.dataset.tab);
+      sib=sib.nextElementSibling;
+    }
+  }));
+  const rt=document.getElementById('respToggle');
+  rt.addEventListener('change',()=>{
+    document.getElementById('respHint').innerHTML='Mod semasa: <strong>'+(rt.checked?'Responses API ✅ (disyorkan untuk GPT)':'Chat Completions (lalai)')+'</strong>';
+    if(rt.checked) toast('✅ <b>Responses API</b> diaktifkan');
+  });
+
+  // mini quiz API key
+  const kf=document.getElementById('q-key-fb');
+  document.querySelectorAll('#q-key .opt').forEach(b=>b.addEventListener('click',()=>{
+    const ok=b.dataset.i==='1';
+    document.querySelectorAll('#q-key .opt').forEach(x=>{x.disabled=true;if(x.dataset.i==='1')x.classList.add('ok')});
+    if(!ok)b.classList.add('no');
+    kf.innerHTML=ok?'✅ Betul! Tekan <strong>Use Responses API</strong> untuk OpenAI rasmi / relay GPT.':'❌ Bukan — docs tetap cadangkan <strong>Responses API</strong> untuk kes ini.';
+  }));
+
+  // chat streaming demo
+  const lines=['Saya boleh bantu dengan...',' soalan, ringkasan, kod, ','terjemahan dan banyak lagi.'];
+  let li=0;
+  setInterval(()=>{
+    const el=document.getElementById('stream');
+    if(!el)return;
+    if(li<lines.length){el.textContent+=lines[li++];}
+    else{el.textContent='Saya boleh bantu dengan soalan, ringkasan, kod, terjemahan dan banyak lagi.';el.classList.remove('blink');}
+  },900);
+
+  // final quiz
+  const Q=[
+    {q:'Di mana butang Settings berada dalam RikkaHub (quickstart 2026)?',o:['Atas skrin','Bawah sidebar','Dalam chat toolbar'],a:1},
+    {q:'Format API yang DISYORKAN untuk OpenAI rasmi / relay GPT?',o:['Chat Completions','Responses API','Gemini API'],a:1},
+    {q:'Apa yang perlu diset bila guna relay yang tidak built-in?',o:['Base URL','Warna tema','Nama peranti'],a:0},
+    {q:'Macam mana nak padam model yang tak diperlukan?',o:['Tap dua kali','Swipe untuk delete','Tutup app'],a:1},
+    {q:'Modul apa yang sesuai guna model cepat & murah?',o:['Chat utama','Title generation & summarization','Semua modul'],a:1},
+    {q:'Kenapa jangan tanya model "awak model apa?"',o:['Sebab diharamkan','LLM tiada self-awareness tepat tanpa system prompt','Sebab Rikka rosak'],a:1}
+  ];
+  let lives=3, idx=0, right=0;
+  const qEl=document.getElementById('quiz'), hearts=document.getElementById('hearts');
+  function drawHearts(){hearts.textContent='💎'.repeat(lives)+'🖤'.repeat(3-lives)}
+  function showQ(){
+    if(st.quiz&&st.quiz.pass){qEl.innerHTML='<p><strong>🎉 Kuiz Akhir selesai!</strong> Anda lulus dengan '+st.quiz.score+'/'+Q.length+'.</p>';hearts.textContent='💎💎💎';return}
+    if(lives<=0){qEl.innerHTML='<p><strong>💥 Nyawa habis!</strong> Baca semula misi berkaitan dan cuba lagi.</p><button class="btn btn-gold" id="retry" type="button">↻ Cuba lagi</button>';document.getElementById('retry').onclick=restart;return}
+    if(idx>=Q.length){
+      st.quiz={pass:true,score:right};save();render();checkBadges();
+      toast('🎯 <b>+200 XP</b> Kuiz Akhir lulus!');showQ();return;
+    }
+    const it=Q[idx];
+    qEl.innerHTML='<div class="q"><p class="small">Soalan '+(idx+1)+' / '+Q.length+'</p><p>'+it.q+'</p><div class="opts">'+it.o.map((o,i)=>'<button class="opt" data-i="'+i+'" type="button">'+o+'</button>').join('')+'</div></div>';
+    qEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i, ok=i===it.a;
+      qEl.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.a)x.classList.add('ok')});
+      if(!ok){b.classList.add('no');lives--;drawHearts()}else right++;
+      setTimeout(()=>{idx++;showQ()},ok?700:1300);
+    });
+  }
+  function restart(){lives=3;idx=0;right=0;drawHearts();showQ()}
+  drawHearts();showQ();
+
+  document.getElementById('reset').onclick=()=>{if(confirm('Set semula semua XP dan lencana?')){st={claimed:[],badges:[],quiz:null};save();clearTimeout(tt);toastEl.classList.remove('show');restart();render()}};
+
+  render();
+})();
+</script>
+</body>
+</html>
