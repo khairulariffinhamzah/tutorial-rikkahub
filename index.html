@@ -27,8 +27,6 @@ code{overflow-wrap:anywhere}
 a{color:var(--violet)}
 code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:#f0ecff;border-radius:6px;padding:.1em .4em}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-
-/* HUD */
 .hud{position:sticky;top:0;z-index:50;background:rgba(35,24,94,.96);backdrop-filter:blur(8px);color:#fff}
 .hud .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .brand{font-family:"Baloo 2";font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:8px;white-space:nowrap;color:#fff;text-decoration:none}
@@ -39,8 +37,6 @@ code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:
 .badges-mini{display:flex;gap:4px;font-size:1.1rem}
 .badges-mini span{filter:grayscale(1) opacity(.35);transition:.3s}
 .badges-mini span.on{filter:none;transform:scale(1.1)}
-
-/* Hero */
 .hero{background:radial-gradient(1200px 520px at 82% -12%,#6d4ff0 0,transparent 60%),#23185e;color:#fff;padding:70px 0 96px;position:relative;overflow:hidden}
 .hero h1{font-size:clamp(2.1rem,8.6vw,4rem);font-weight:800;max-width:18ch}
 .hero h1 em{font-style:normal;color:var(--gold)}
@@ -57,8 +53,6 @@ code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:
 .flow li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:.78rem;text-align:center;color:#ebe8ff}
 .flow i{font-style:normal;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#3a2a86;border:1px solid rgba(255,255,255,.18);font-size:1.15rem}
 .island{position:absolute;right:-30px;bottom:-34px;font-size:180px;opacity:.12;transform:rotate(-8deg);pointer-events:none}
-
-/* Map */
 .map{margin-top:-52px;position:relative;z-index:2}
 .map ol{list-style:none;margin:0;padding:18px;display:grid;grid-template-columns:repeat(8,1fr);gap:9px;background:var(--card);border-radius:22px;box-shadow:var(--shadow)}
 .map li a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink-2);font-weight:600;font-size:.76rem;text-align:center;padding:8px 3px;border-radius:12px}
@@ -67,8 +61,6 @@ code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:
 .map li.done .node{background:var(--teal);color:#fff}
 .map li.done .node::after{content:"✓"}
 .map li.done .node span{display:none}
-
-/* Sections */
 section.misi{padding:62px 0 8px}
 .misi-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
 .misi-num{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.5rem;color:#fff}
@@ -93,17 +85,11 @@ section.misi{padding:62px 0 8px}
 .claim:hover{transform:translateY(-2px);box-shadow:0 7px 0 #0f8578}
 .claim[disabled]{background:#d6efec;color:#0f8578;box-shadow:none;cursor:default;transform:none}
 .small{font-size:.86rem;color:var(--muted)}
-
-/* Screenshot slots */
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
 .slot{border:2px dashed #cfc4f5;background:#faf8ff;border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:.83rem;min-height:118px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .slot b{color:var(--ink-2);font-size:.95rem}
 .slot .ic{font-size:1.8rem}
 .slot img{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:8px;border:1px solid var(--line)}
-.note-slot{font-size:.82rem;color:var(--muted);margin-top:12px}
-code.filename{background:#f0ecff;color:var(--violet-d)}
-
-/* Tabs simulator */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .tabs button{font:inherit;font-weight:700;font-size:.84rem;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#faf8ff;color:var(--ink-2);cursor:pointer}
 .tabs button.on{background:var(--violet);border-color:var(--violet);color:#fff}
@@ -111,8 +97,6 @@ code.filename{background:#f0ecff;color:var(--violet-d)}
 .tabpanel.on{display:block}
 .toggle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:.9rem;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px}
 .toggle input{width:18px;height:18px;accent-color:var(--violet)}
-
-/* Mock screens */
 .mock{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:.82rem;box-shadow:0 8px 22px -16px rgba(35,24,94,.5)}
 .mock .bar{background:#f1eefb;padding:8px 12px;display:flex;gap:6px;align-items:center;color:#6a6490}
 .mock .bar i{width:10px;height:10px;border-radius:50%;background:#d5cef0;display:inline-block}
@@ -132,8 +116,6 @@ code.filename{background:#f0ecff;color:var(--violet-d)}
 .field span{flex:1;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#9a95b8}
 .field b{background:var(--violet);color:#fff;border-radius:99px;padding:8px 14px;font-size:.78rem}
 .swipe{font-size:.78rem;color:var(--muted);margin-top:8px}
-
-/* Quiz */
 .quiz .q{margin-bottom:22px}
 .quiz .q p{font-weight:700;margin:0 0 8px}
 .opts{display:grid;gap:8px}
@@ -143,16 +125,12 @@ code.filename{background:#f0ecff;color:var(--violet-d)}
 .opt.no{border-color:var(--coral);background:#ffeeef}
 .opt[disabled]{cursor:default}
 .hearts{font-size:1.4rem;letter-spacing:4px}
-
-/* Badges */
 .badge-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .badge{background:var(--card);border-radius:16px;padding:18px;text-align:center;box-shadow:var(--shadow);opacity:.45;filter:grayscale(1);transition:.4s}
 .badge.on{opacity:1;filter:none}
 .badge .ic{font-size:2.4rem}
 .badge h3{font-size:1.05rem;margin:.2em 0 0}
 .badge p{margin:0;font-size:.82rem;color:var(--muted)}
-
-/* FAQ */
 details{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px}
 summary{font-weight:700;cursor:pointer;padding:14px 20px;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -160,17 +138,13 @@ summary::before{content:"▸";color:var(--gold-d);transition:transform .2s;flex:
 details[open] summary::before{transform:rotate(90deg)}
 details p{margin:0;padding:0 20px 16px 40px;color:var(--ink-2)}
 details ul{margin:0 0 16px 56px;color:var(--ink-2)}
-
 footer{margin-top:72px;background:#23185e;color:#cfc9f0;padding:36px 0;font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer button{min-height:44px;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font:inherit}
 footer a{color:var(--gold)}
-
-/* Toast */
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;background:#23185e;color:#fff;padding:14px 20px;border-radius:16px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:99;transition:transform .45s cubic-bezier(.2,.9,.3,1.3),opacity .3s,visibility .45s;display:flex;gap:10px;align-items:center;max-width:calc(100% - 32px)}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast b{color:var(--gold)}
-
 @media (max-width:860px){
   .grid2{grid-template-columns:1fr}
   .map ol{grid-template-columns:repeat(4,1fr);gap:8px}
@@ -238,7 +212,6 @@ footer a{color:var(--gold)}
 
 <main class="wrap">
 
-<!-- MISI 0 -->
 <section class="misi" id="misi-0" data-xp="50">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--pink)">0</div>
@@ -255,7 +228,6 @@ footer a{color:var(--gold)}
   <div class="done-btn"><button class="btn claim" data-claim="misi-0">✓ Saya faham, tuntut XP</button></div>
 </section>
 
-<!-- MISI 1 -->
 <section class="misi" id="misi-1" data-xp="100">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--sky)">1</div>
@@ -289,7 +261,6 @@ footer a{color:var(--gold)}
   <div class="done-btn"><button class="btn claim" data-claim="misi-1">✓ Rikka dah terpasang</button></div>
 </section>
 
-<!-- MISI 2 -->
 <section class="misi" id="misi-2" data-xp="150">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--violet)">2</div>
@@ -334,7 +305,6 @@ footer a{color:var(--gold)}
   <div class="done-btn"><button class="btn claim" data-claim="misi-2">✓ Provider dah dibuka</button></div>
 </section>
 
-<!-- MISI 3 -->
 <section class="misi" id="misi-3" data-xp="100">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--coral)">3</div>
@@ -361,7 +331,6 @@ footer a{color:var(--gold)}
   <div class="done-btn"><button class="btn claim" data-claim="misi-3">✓ Key disimpan</button></div>
 </section>
 
-<!-- MISI 4 -->
 <section class="misi" id="misi-4" data-xp="100">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--teal)">4</div>
@@ -393,7 +362,6 @@ footer a{color:var(--gold)}
   <div class="done-btn"><button class="btn claim" data-claim="misi-4">✓ Model dah dipilih</button></div>
 </section>
 
-<!-- MISI 5 -->
 <section class="misi" id="misi-5" data-xp="100">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--gold);color:#2b1a63">5</div>
@@ -417,7 +385,6 @@ footer a{color:var(--gold)}
   <div class="done-btn"><button class="btn claim" data-claim="misi-5">✓ Default ditetapkan</button></div>
 </section>
 
-<!-- MISI 6 -->
 <section class="misi" id="misi-6" data-xp="150">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--violet-2)">6</div>
@@ -452,7 +419,6 @@ footer a{color:var(--gold)}
   <div class="done-btn"><button class="btn claim" data-claim="misi-6">✓ Mesej pertama dah dihantar</button></div>
 </section>
 
-<!-- EXPLORE -->
 <section class="misi" id="explore">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--sky)">🎁</div>
@@ -467,7 +433,6 @@ footer a{color:var(--gold)}
   <p class="small" style="margin-top:14px">Rujukan: <a href="https://docs.rikka-ai.com/quickstart" target="_blank" rel="noopener">docs.rikka-ai.com/quickstart</a> · repositori <a href="https://github.com/rikkahub/docs" target="_blank" rel="noopener">rikkahub/docs</a>.</p>
 </section>
 
-<!-- QUIZ -->
 <section class="misi" id="kuiz">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--coral)">🎯</div>
@@ -480,7 +445,6 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
-<!-- BADGES -->
 <section class="misi" id="lencana">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--gold);color:#2b1a63">🏅</div>
@@ -489,7 +453,6 @@ footer a{color:var(--gold)}
   <div class="badge-row" id="badgeRow"></div>
 </section>
 
-<!-- FAQ -->
 <section class="misi" id="faq">
   <div class="misi-head">
     <div class="misi-num" style="background:var(--violet)">?</div>
@@ -655,7 +618,7 @@ footer a{color:var(--gold)}
       setTimeout(()=>{idx++;showQ()},ok?700:1300);
     });
   }
-  function restart(){lives=3;idx=0,right=0;drawHearts();showQ()}
+  function restart(){lives=3;idx=0;right=0;drawHearts();showQ()}
   drawHearts();showQ();
 
   document.getElementById('reset').onclick=()=>{if(confirm('Set semula semua XP dan lencana?')){st={claimed:[],badges:[],quiz:null};save();clearTimeout(tt);toastEl.classList.remove('show');restart();render()}};
