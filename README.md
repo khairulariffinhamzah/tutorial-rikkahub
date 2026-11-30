@@ -1,18 +1,18 @@
-# 🌸 RikkaHub Quest — Tutorial Interaktif
+# 🌸 Tutorial RikkaHub — Panduan Quickstart 2026
 
-Tutorial **quickstart RikkaHub 2026** dalam Bahasa Melayu, bergaya gamifikasi (XP, tahap, lencana, nyawa kuiz), berasaskan [`docs.rikka-ai.com/quickstart`](https://docs.rikka-ai.com/quickstart).
+Panduan mudah **RikkaHub Quickstart 2026** dalam Bahasa Melayu, berasaskan [`docs.rikka-ai.com/quickstart`](https://docs.rikka-ai.com/quickstart).
 
 **Live demo:** https://khairulariffinhamzah.github.io/tutorial-rikkahub/
 
-## Ciri
+## Kandungan
 
-- HUD XP + tahap + lencana mini (disimpan dalam `localStorage`)
-- Peta 7 misi + bonus + kuiz akhir (6 soalan, 3 nyawa 💎)
+- Susun atur bersih: sidebar isi kandungan + artikel utama
+- 7 langkah (Pasang → Provider → API Key → Model → Default → Chat)
 - Tab simulator: OpenAI / Gemini / Claude + toggle **Use Responses API**
 - Mock skrin: Provider Settings, Models, Chat streaming
 - **Slot gambar kosong** — anda screenshot dari app, then tampal di sini
-- Mini-quiz dalam Misi 3 + FAQ 7 item
-- Responsif (telefon & desktop), smooth scroll, toast notifikasi
+- Soalan lazim (7 item)
+- Responsif (telefon & desktop), smooth scroll
 
 ## 📸 Cara letak screenshot anda
 
@@ -49,14 +49,12 @@ Tutorial **quickstart RikkaHub 2026** dalam Bahasa Melayu, bergaya gamifikasi (X
 </div>
 ```
 
-CSS `.slot img` dah sediakan — gambar auto-responsive, border radius, dan tooltip caption. Tak perlu edit style.
+CSS `.slot img` dah sediakan — gambar auto-responsive, border radius, dan caption. Tak perlu edit style.
 
-> 💡 Boleh also guna gambar dari docs lama kalau belum screenshot: `https://docs.rikka-ai.com/assets/provider.png` (dan `setting.png`, `chat.png`, `chat_img.png`).
+> 💡 Boleh juga guna gambar dari docs lama kalau belum screenshot: `https://docs.rikka-ai.com/assets/provider.png` (dan `setting.png`, `chat.png`, `chat_img.png`).
 
 ## Sumber kandungan
 
 - Quickstart rasmi: https://docs.rikka-ai.com/quickstart
 - Repo docs: https://github.com/rikkahub/docs (`quickstart.mdx`)
 - Repo app: https://github.com/rikkahub/rikkahub
-
-Dibina dengan gaya dari repo `misi-gamifikasi` (HUD + lencana + kuiz).
