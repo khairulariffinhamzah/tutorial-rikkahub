@@ -590,22 +590,18 @@ footer a{color:var(--gold)}
     setTimeout(()=>document.getElementById(next).scrollIntoView({behavior:'smooth'}),900);
   }));
 
-  // tab simulator
-  document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{
-    const group=btn.parentElement;
-    group.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
-    btn.classList.add('on');
-    group.querySelectorAll('+ .tabpanel').forEach(p=>p.classList.remove('on'));
-    btn.parentElement.querySelectorAll('~ .tabpanel').forEach(p=>p.classList.remove('on'));
-    const panel=document.getElementById(btn.dataset.tab);
-    if(panel) panel.classList.add('on');
-    // panel selepas group
-    let sib=group.nextElementSibling;
-    while(sib&&sib.classList.contains('tabpanel')){
-      sib.classList.toggle('on',sib.id===btn.dataset.tab);
-      sib=sib.nextElementSibling;
-    }
-  }));
+  // tab simulator — panel tabpanel adalah sibling selepas .tabs
+  document.querySelectorAll('.tabs').forEach(group=>{
+    group.querySelectorAll('button[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+      group.querySelectorAll('button[data-tab]').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      let sib=group.nextElementSibling;
+      while(sib && sib.classList.contains('tabpanel')){
+        sib.classList.toggle('on', sib.id===btn.dataset.tab);
+        sib=sib.nextElementSibling;
+      }
+    }));
+  });
   const rt=document.getElementById('respToggle');
   rt.addEventListener('change',()=>{
     document.getElementById('respHint').innerHTML='Mod semasa: <strong>'+(rt.checked?'Responses API ✅ (disyorkan untuk GPT)':'Chat Completions (lalai)')+'</strong>';
@@ -659,7 +655,7 @@ footer a{color:var(--gold)}
       setTimeout(()=>{idx++;showQ()},ok?700:1300);
     });
   }
-  function restart(){lives=3;idx=0;right=0;drawHearts();showQ()}
+  function restart(){lives=3;idx=0,right=0;drawHearts();showQ()}
   drawHearts();showQ();
 
   document.getElementById('reset').onclick=()=>{if(confirm('Set semula semua XP dan lencana?')){st={claimed:[],badges:[],quiz:null};save();clearTimeout(tt);toastEl.classList.remove('show');restart();render()}};
